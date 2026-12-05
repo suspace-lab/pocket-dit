@@ -1,0 +1,77 @@
+#pragma once
+
+#include <Arduino.h>
+
+#ifndef POCKET_DIT_INTERNAL_W
+#define POCKET_DIT_INTERNAL_W 240
+#endif
+
+#ifndef POCKET_DIT_INTERNAL_H
+#define POCKET_DIT_INTERNAL_H 135
+#endif
+
+#ifndef POCKET_DIT_HW_NAME
+#define POCKET_DIT_HW_NAME "generic"
+#endif
+
+#define INTERNAL_W POCKET_DIT_INTERNAL_W
+#define INTERNAL_H POCKET_DIT_INTERNAL_H
+#define DENOISE_ANIMATED 1
+#define DENOISE_FRAME_COUNT 5
+#define BUTTON_DEBOUNCE_MS 260
+
+// M5GFX pushImage() may require 16-bit pixel byte swapping on some panels.
+// If yellow/orange appears blue/purple, keep BYTE_SWAP=1. If red and blue are
+// still reversed after that, set RB_SWAP=1 as well.
+#ifndef POCKET_DIT_PUSH_BYTE_SWAP
+#define POCKET_DIT_PUSH_BYTE_SWAP 1
+#endif
+
+#ifndef POCKET_DIT_PUSH_RB_SWAP
+#define POCKET_DIT_PUSH_RB_SWAP 0
+#endif
+
+// Per-token debug switches. Set any value to 0 to isolate a renderer token.
+#define RENDER_SKY 1
+#define RENDER_MAIN_SNOW_PEAKS 1
+#define RENDER_MAIN_JAGGED_MOUNTAINS 1
+#define RENDER_MAIN_DISTANT_RIDGES 1
+#define RENDER_MAIN_CANYON_WALLS 1
+#define RENDER_MAIN_REDWOOD_FOREST 1
+#define RENDER_MAIN_PINE_FOREST 1
+#define RENDER_MAIN_COASTAL_CLIFFS 1
+#define RENDER_MAIN_SEA_STACKS 1
+#define RENDER_MAIN_DESERT_MESAS 1
+#define RENDER_MID_V_VALLEY 1
+#define RENDER_MID_FOREST_CORRIDOR 1
+#define RENDER_MID_DIAGONAL_COASTLINE 1
+#define RENDER_MID_LAKE_BASIN 1
+#define RENDER_MID_WINDING_RIVER 1
+#define RENDER_MID_CREEK_PATH 1
+#define RENDER_MID_BEACH_STRIP 1
+#define RENDER_MID_MIST_BANDS 1
+#define RENDER_MID_ROCKY_SLOPE 1
+#define RENDER_FG_RIVER 1
+#define RENDER_FG_CREEK 1
+#define RENDER_FG_LAKE 1
+#define RENDER_FG_ICE_LAKE 1
+#define RENDER_FG_OCEAN_WAVES 1
+#define RENDER_FG_BEACH 1
+#define RENDER_FG_ROCKS 1
+#define RENDER_FG_GRASS 1
+#define RENDER_FG_SNOW_FIELD 1
+#define RENDER_FG_TREE_ROOTS 1
+#define RENDER_FG_FALLEN_LOGS 1
+#define RENDER_FG_PINE_SILHOUETTES 1
+#define RENDER_DETAIL_SUN 1
+#define RENDER_DETAIL_MOON 1
+#define RENDER_DETAIL_STARS 1
+#define RENDER_DETAIL_CLOUDS 1
+#define RENDER_DETAIL_FOG 1
+#define RENDER_DETAIL_SNOW_HIGHLIGHTS 1
+#define RENDER_DETAIL_TREE_TRUNKS 1
+#define RENDER_DETAIL_WAVE_LINES 1
+#define RENDER_DETAIL_CITY_ITEMS 1
+#define RENDER_PIXEL_GRAIN 1
+
+static_assert(INTERNAL_W > 0 && INTERNAL_H > 0, "Invalid internal render size");
